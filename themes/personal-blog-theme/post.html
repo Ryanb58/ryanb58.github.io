@@ -1,57 +1,30 @@
-<!DOCTYPE html>
-<html class="scroll-smooth">
-    {% import "macros.html" as macros %}
-    {{ macros.head(this.title) }}
-    <body class="bg-neutral-50 dark:bg-neutral-950 text-neutral-800 dark:text-neutral-200 antialiased tracking-tight selection:bg-brand/30">
-        {{ macros.navigation(content.pages) }}
-        <main class="max-w-3xl mx-auto px-4 md:px-6 pt-10 md:pt-14">
-            <header class="mb-10">
-                <h1 class="text-3xl md:text-4xl font-bold leading-tight text-neutral-900 dark:text-neutral-100">{{ this.title }}</h1>
-                <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400">Published {{ this.date.strftime('%Y-%m-%d') }}</p>
-            </header>
-            <article class="post-body prose prose-neutral dark:prose-invert max-w-none">
-                {{ this.content }}
-            </article>
-            <nav class="mt-12 border-t border-neutral-200 dark:border-neutral-800 pt-6">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                    <div class="flex flex-col items-start">
-                        {% if this.newer_post %}
-                        <a href="{{ this.newer_post.url }}" class="group block p-3 rounded-md border border-neutral-200 dark:border-neutral-800 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40 transition bg-transparent">
-                            <span class="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Newer</span>
-                            <span class="block font-medium text-neutral-800 dark:text-neutral-200 group-hover:text-brand-dark dark:group-hover:text-brand">{{ this.newer_post.title }}</span>
-                        </a>
-                        {% endif %}
-                    </div>
-                    <div class="flex flex-col items-center justify-center">
-                        <a href="/" class="text-neutral-500 hover:text-brand-dark dark:text-neutral-400 dark:hover:text-brand">← Home</a>
-                        <a href="#" class="mt-2 text-neutral-500 hover:text-brand-dark dark:text-neutral-400 dark:hover:text-brand" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Top ↑</a>
-                    </div>
-                    <div class="flex flex-col items-end">
-                        {% if this.older_post %}
-                        <a href="{{ this.older_post.url }}" class="group block p-3 rounded-md border border-neutral-200 dark:border-neutral-800 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40 transition text-right bg-transparent">
-                            <span class="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Older</span>
-                            <span class="block font-medium text-neutral-800 dark:text-neutral-200 group-hover:text-brand-dark dark:group-hover:text-brand">{{ this.older_post.title }}</span>
-                        </a>
-                        {% endif %}
-                    </div>
-                </div>
-            </nav>
-        </main>
-
-        <!-- Floating Back to Top Button -->
-        <button id="backToTop" class="hidden fixed bottom-6 right-6 h-12 w-12 rounded-full bg-brand shadow-lg shadow-brand/30 dark:shadow-brand/20 text-white text-xl font-semibold transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand/60 dark:focus:ring-offset-neutral-900" title="Back to top">↑</button>
-        <script>
-            const backToTopButton = document.getElementById('backToTop');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 500) {
-                    backToTopButton.classList.remove('hidden');
-                    backToTopButton.classList.add('opacity-100');
-                } else {
-                    backToTopButton.classList.add('hidden');
-                }
-            });
-            backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        </script>
-        {{ macros.footer() }}
-    </body>
-</html>
+{% extends "base.html" %}
+{% block main -%}
+<header class="post-title">
+    <time datetime="{{ this.date.strftime('%Y-%m-%d') }}">{{ this.date.strftime('%b %d, %Y') }}</time>
+    <h1>{{ this.title | e }}</h1>
+</header>
+<article class="post-body prose prose-neutral dark:prose-invert max-w-none">
+    {{ this.content }}
+</article>
+<nav class="return" aria-label="Article navigation">
+    {% for label, post in [('Newer', this.newer_post), ('Older', this.older_post)] if post -%}
+    <a href="{{ post.url }}"><span>{{ label }}</span>{{ post.title | e }}</a>
+    {% endfor -%}
+    <div><a href="/">← Home</a><a href="#">Top ↑</a></div>
+</nav>
+<!-- Floating Back to Top Button -->
+<button id="backToTop" class="hidden fixed bottom-6 right-6 h-12 w-12 rounded-full bg-brand shadow-lg shadow-brand/30 dark:shadow-brand/20 text-white text-xl font-semibold transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand/60 dark:focus:ring-offset-neutral-900" title="Back to top">↑</button>
+<script>
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTopButton.classList.remove('hidden');
+            backToTopButton.classList.add('opacity-100');
+        } else {
+            backToTopButton.classList.add('hidden');
+        }
+    });
+    backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+{% endblock %}

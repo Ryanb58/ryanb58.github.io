@@ -1,6 +1,6 @@
-{% macro head(page_title, homepage=false) -%}
+{% macro head(page_title) -%}
 <head>
-    <title>{{ page_title }}</title>
+    <title>{{ page_title | e }}</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Taylor Brazelton's personal blog - Software engineer sharing insights on Python, AWS, DevOps, and business." />
@@ -11,7 +11,7 @@
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="{{ page_title }}" />
+    <meta property="og:title" content="{{ page_title | e }}" />
     <meta property="og:description" content="Software engineer sharing insights on Python, AWS, DevOps, and business." />
     <meta property="og:url" content="https://taylorbrazelton.com" />
 
@@ -131,16 +131,16 @@
         mermaid.initialize({ startOnLoad: true, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
     </script>
 
-    {% if homepage %}<link rel="stylesheet" href="/static/css/timeline.css" />{% endif %}
+    <link rel="stylesheet" href="/static/css/timeline.css" />
 </head>
 {% endmacro -%}
 
-{% macro navigation(pages) -%}
-<nav class="sticky top-0 z-40 border-b border-neutral-200/70 dark:border-neutral-800/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-neutral-950/60 bg-white/80 dark:bg-neutral-950/80">
+{% macro navigation(pages, current) -%}
+<nav aria-label="Main" class="sticky top-0 z-40 border-b border-neutral-200/70 dark:border-neutral-800/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-neutral-950/60 bg-white/80 dark:bg-neutral-950/80">
     <div class="max-w-3xl mx-auto flex items-center gap-4 px-4 py-3 text-sm font-medium">
-        <a href="/" class="text-neutral-900 dark:text-neutral-100 hover:text-brand-dark dark:hover:text-brand transition-colors">Home</a>
+        <a href="/"{% if current == '/' %} aria-current="page"{% endif %}>Home</a>
         {% for page in pages %}
-        <a href="{{ page.url }}" class="text-neutral-600 dark:text-neutral-300 hover:text-brand-dark dark:hover:text-brand transition-colors">{{ page.title }}</a>
+        <a href="{{ page.url }}"{% if current == page.url %} aria-current="page"{% endif %}>{{ page.title }}</a>
         {% endfor %}
         <a href="/feed/rss.xml" target="_blank" class="ml-auto text-neutral-500 dark:text-neutral-400 hover:text-brand-dark dark:hover:text-brand" title="RSS Feed">RSS</a>
         <button id="themeToggle" aria-label="Toggle theme" class="rounded-md border border-neutral-300 dark:border-neutral-700 p-1.5 text-neutral-600 dark:text-neutral-300 hover:text-brand-dark dark:hover:text-brand hover:border-brand transition-colors">

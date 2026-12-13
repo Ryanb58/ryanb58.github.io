@@ -1,0 +1,12 @@
+{% import "macros.html" as macros -%}
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+    {{ macros.head(this.title if this is defined else config.title) }}
+    <body class="site antialiased">
+        {{ macros.navigation(content.pages, this.url if this is defined else '/') }}
+        <main>
+            {% block main %}{% endblock %}
+        </main>
+        {{ macros.footer() }}
+    </body>
+</html>

@@ -1,35 +1,28 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-    {% import "macros.html" as macros %} {{ macros.head(config.title, homepage=true) }}
-    <body class="home antialiased">
-        {{ macros.navigation(content.pages) }}
-        <main>
-            <header>
-                <img src="/static/taylor.jpg" alt="" width="92" height="92" />
-                <div>
-                    <h1>{{ config.title }}</h1>
-                    <p>Software Engineer · Entrepreneur · Dog Dad<br/>Writing about startups, products, and technology.</p>
-                </div>
-            </header>
-            <div class="timeline">
-                {%- for year, group in content.posts_grouped_by_year %}
-                {%- set newest_year = loop.first %}
-                <section>
-                    <h2>{{ year }}</h2>
-                    <ul>
-                        {%- for post in group %}
-                        <li>
-                            <a href="{{ post.url }}"{% if newest_year and loop.first %} class="latest"{% endif %}>
-                                <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%b %d') }}</time>
-                                <span>{{ post.title | e }}</span>
-                            </a>
-                        </li>
-                        {%- endfor %}
-                    </ul>
-                </section>
-                {%- endfor %}
-            </div>
-        </main>
-        {{ macros.footer() }}
-    </body>
-</html>
+{% extends "base.html" %}
+{% block main -%}
+<header class="profile">
+    <img src="/static/taylor.jpg" alt="" width="92" height="92" />
+    <div>
+        <h1>{{ config.title }}</h1>
+        <p>Software Engineer · Entrepreneur · Dog Dad<br/>Writing about startups, products, and technology.</p>
+    </div>
+</header>
+<div class="timeline">
+    {%- for year, group in content.posts_grouped_by_year %}
+    {%- set newest_year = loop.first %}
+    <section>
+        <h2>{{ year }}</h2>
+        <ul>
+            {%- for post in group %}
+            <li>
+                <a href="{{ post.url }}"{% if newest_year and loop.first %} class="latest"{% endif %}>
+                    <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%b %d') }}</time>
+                    <span>{{ post.title | e }}</span>
+                </a>
+            </li>
+            {%- endfor %}
+        </ul>
+    </section>
+    {%- endfor %}
+</div>
+{% endblock %}

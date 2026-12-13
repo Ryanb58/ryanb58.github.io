@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html class="scroll-smooth">
-    
+<!doctype html>
+<html lang="en" class="scroll-smooth">
     <head>
     <title>Power Automate Flow - Download File From SAP</title>
     <meta charset="UTF-8" />
@@ -133,18 +132,19 @@
         mermaid.initialize({ startOnLoad: true, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
     </script>
 
+    <link rel="stylesheet" href="/static/css/timeline.css" />
 </head>
 
-    <body class="bg-neutral-50 dark:bg-neutral-950 text-neutral-800 dark:text-neutral-200 antialiased tracking-tight selection:bg-brand/30">
-        <nav class="sticky top-0 z-40 border-b border-neutral-200/70 dark:border-neutral-800/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-neutral-950/60 bg-white/80 dark:bg-neutral-950/80">
+    <body class="site antialiased">
+        <nav aria-label="Main" class="sticky top-0 z-40 border-b border-neutral-200/70 dark:border-neutral-800/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-neutral-950/60 bg-white/80 dark:bg-neutral-950/80">
     <div class="max-w-3xl mx-auto flex items-center gap-4 px-4 py-3 text-sm font-medium">
-        <a href="/" class="text-neutral-900 dark:text-neutral-100 hover:text-brand-dark dark:hover:text-brand transition-colors">Home</a>
+        <a href="/">Home</a>
         
-        <a href="/about/" class="text-neutral-600 dark:text-neutral-300 hover:text-brand-dark dark:hover:text-brand transition-colors">About</a>
+        <a href="/about/">About</a>
         
-        <a href="/creations/" class="text-neutral-600 dark:text-neutral-300 hover:text-brand-dark dark:hover:text-brand transition-colors">Creations</a>
+        <a href="/creations/">Creations</a>
         
-        <a href="/tools/" class="text-neutral-600 dark:text-neutral-300 hover:text-brand-dark dark:hover:text-brand transition-colors">Tools</a>
+        <a href="/tools/">Tools</a>
         
         <a href="/feed/rss.xml" target="_blank" class="ml-auto text-neutral-500 dark:text-neutral-400 hover:text-brand-dark dark:hover:text-brand" title="RSS Feed">RSS</a>
         <button id="themeToggle" aria-label="Toggle theme" class="rounded-md border border-neutral-300 dark:border-neutral-700 p-1.5 text-neutral-600 dark:text-neutral-300 hover:text-brand-dark dark:hover:text-brand hover:border-brand transition-colors">
@@ -178,13 +178,13 @@
     });
 </script>
 
-        <main class="max-w-3xl mx-auto px-4 md:px-6 pt-10 md:pt-14">
-            <header class="mb-10">
-                <h1 class="text-3xl md:text-4xl font-bold leading-tight text-neutral-900 dark:text-neutral-100">Power Automate Flow - Download File From SAP</h1>
-                <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400">Published 2025-04-28</p>
-            </header>
-            <article class="post-body prose prose-neutral dark:prose-invert max-w-none">
-                <p>With the low-key launch of the "Reconstruct Attachments" action inside of the SAP ERP Connector for Power Automate, you can download files from SAP.</p>
+        <main>
+            <header class="post-title">
+    <time datetime="2025-04-28">Apr 28, 2025</time>
+    <h1>Power Automate Flow - Download File From SAP</h1>
+</header>
+<article class="post-body prose prose-neutral dark:prose-invert max-w-none">
+    <p>With the low-key launch of the "Reconstruct Attachments" action inside of the SAP ERP Connector for Power Automate, you can download files from SAP.</p>
 <p>Below we will construct a flow that enables this process. The resulting file will land inside of sharepoint.</p>
 <h2>Prerequisites</h2>
 <ul>
@@ -311,47 +311,28 @@
 <h2>Successful Flow Run:</h2>
 <p><img src="/static/images/2025/Screenshot 2025-04-29 at 9.27.56 AM.jpg" alt="FileDownloadFromSAP Success Screenshot" /></p>
 
-            </article>
-            <nav class="mt-12 border-t border-neutral-200 dark:border-neutral-800 pt-6">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                    <div class="flex flex-col items-start">
-                        
-                        <a href="/2025/09/10/2025-09-10-your-first-10-users-greater-than-your-first-10-features-hard-truths-about-saas-mvps/" class="group block p-3 rounded-md border border-neutral-200 dark:border-neutral-800 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40 transition bg-transparent">
-                            <span class="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Newer</span>
-                            <span class="block font-medium text-neutral-800 dark:text-neutral-200 group-hover:text-brand-dark dark:group-hover:text-brand">Your First 10 Users > Your First 10 Features: Hard Truths About SaaS MVPs</span>
-                        </a>
-                        
-                    </div>
-                    <div class="flex flex-col items-center justify-center">
-                        <a href="/" class="text-neutral-500 hover:text-brand-dark dark:text-neutral-400 dark:hover:text-brand">← Home</a>
-                        <a href="#" class="mt-2 text-neutral-500 hover:text-brand-dark dark:text-neutral-400 dark:hover:text-brand" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Top ↑</a>
-                    </div>
-                    <div class="flex flex-col items-end">
-                        
-                        <a href="/2025/03/19/2025-03-19-connecting-ollama-with-jan-ai/" class="group block p-3 rounded-md border border-neutral-200 dark:border-neutral-800 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40 transition text-right bg-transparent">
-                            <span class="block text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Older</span>
-                            <span class="block font-medium text-neutral-800 dark:text-neutral-200 group-hover:text-brand-dark dark:group-hover:text-brand">How to connect Jan.ai to Ollama(non-.cpp)</span>
-                        </a>
-                        
-                    </div>
-                </div>
-            </nav>
-        </main>
+</article>
+<nav class="return" aria-label="Article navigation">
+    <a href="/2025/09/10/2025-09-10-your-first-10-users-greater-than-your-first-10-features-hard-truths-about-saas-mvps/"><span>Newer</span>Your First 10 Users &gt; Your First 10 Features: Hard Truths About SaaS MVPs</a>
+    <a href="/2025/03/19/2025-03-19-connecting-ollama-with-jan-ai/"><span>Older</span>How to connect Jan.ai to Ollama(non-.cpp)</a>
+    <div><a href="/">← Home</a><a href="#">Top ↑</a></div>
+</nav>
+<!-- Floating Back to Top Button -->
+<button id="backToTop" class="hidden fixed bottom-6 right-6 h-12 w-12 rounded-full bg-brand shadow-lg shadow-brand/30 dark:shadow-brand/20 text-white text-xl font-semibold transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand/60 dark:focus:ring-offset-neutral-900" title="Back to top">↑</button>
+<script>
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTopButton.classList.remove('hidden');
+            backToTopButton.classList.add('opacity-100');
+        } else {
+            backToTopButton.classList.add('hidden');
+        }
+    });
+    backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
 
-        <!-- Floating Back to Top Button -->
-        <button id="backToTop" class="hidden fixed bottom-6 right-6 h-12 w-12 rounded-full bg-brand shadow-lg shadow-brand/30 dark:shadow-brand/20 text-white text-xl font-semibold transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand/60 dark:focus:ring-offset-neutral-900" title="Back to top">↑</button>
-        <script>
-            const backToTopButton = document.getElementById('backToTop');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 500) {
-                    backToTopButton.classList.remove('hidden');
-                    backToTopButton.classList.add('opacity-100');
-                } else {
-                    backToTopButton.classList.add('hidden');
-                }
-            });
-            backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        </script>
+        </main>
         <footer class="mt-24 border-t border-neutral-200 dark:border-neutral-800 py-10 text-center text-sm text-neutral-500 dark:text-neutral-400">
     <p class="mb-2">© 2026 Taylor Brazelton</p>
     <p class="space-x-4">
