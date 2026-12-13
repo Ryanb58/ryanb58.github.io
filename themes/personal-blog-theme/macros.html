@@ -1,4 +1,4 @@
-{% macro head(page_title) -%}
+{% macro head(page_title, homepage=false) -%}
 <head>
     <title>{{ page_title }}</title>
     <meta charset="UTF-8" />
@@ -131,6 +131,7 @@
         mermaid.initialize({ startOnLoad: true, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
     </script>
 
+    {% if homepage %}<link rel="stylesheet" href="/static/css/timeline.css" />{% endif %}
 </head>
 {% endmacro -%}
 

@@ -1,0 +1,56 @@
+body.home {
+    --paper: white;
+    --ink: #192323;
+    --line: #dfe6e5;
+    --dim: #586669;
+    --green: #10713b;
+    --tint: #eaf7ee;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 14px Inter, system-ui, sans-serif;
+}
+.dark body.home {
+    --paper: #151b20;
+    --ink: #edf3f4;
+    --line: #303b41;
+    --dim: #a2b0b8;
+    --green: #7ae397;
+    --tint: #173429;
+}
+.home main, .home nav > div { width: 89%; max-width: 720px; margin: auto; }
+.home nav > div { display: flex; align-items: center; gap: clamp(9px, 3vw, 24px); padding: 16px 0; font-size: 13px; }
+.home nav { background: var(--paper); border-color: var(--line); }
+.home nav a { color: var(--dim); }
+.home nav a:last-of-type { margin-left: auto; }
+.home a { text-decoration: none; color: inherit; }
+.home a:hover, .home nav a:first-child { color: var(--green); }
+.home header { display: flex; gap: 16px; align-items: center; margin: 32px 0 38px; }
+.home header img { width: clamp(58px, 16vw, 92px); height: auto; border-radius: 22%; }
+.home h1 { font-size: clamp(24px, 6vw, 39px); line-height: 1.12; font-weight: 700; letter-spacing: -.055em; margin: 0 0 9px; }
+.home h1::after { content: '.'; color: #27a822; }
+.home header p { color: var(--dim); font-size: clamp(12px, 2.8vw, 15px); line-height: 1.65; margin: 0; }
+.timeline { border-left: 1px solid var(--line); margin-left: 5px; padding-left: 22px; }
+.timeline h2 { position: relative; color: var(--green); font: 600 15px monospace; margin: 30px 0 6px; }
+.timeline h2::before {
+    content: ''; position: absolute; left: -27px; top: 5px; width: 9px; height: 9px;
+    background: #27a822; border-radius: 50%; box-shadow: 0 0 0 4px var(--paper);
+}
+.timeline ul { list-style: none; margin: 0; padding: 0; }
+.timeline li + li { border-top: 1px solid var(--line); }
+.timeline a {
+    display: flex; align-items: start; gap: 15px; padding: 12px 0;
+    font-size: clamp(14px, 3vw, 16px); font-weight: 500; line-height: 1.5;
+    letter-spacing: -.016em; overflow-wrap: anywhere;
+}
+.timeline time { font: 12px/1.6 monospace; text-transform: uppercase; white-space: nowrap; color: var(--dim); padding-top: 2px; }
+.timeline .latest { margin: 12px -12px 0; padding: 14px 12px; border-radius: 8px; background: var(--tint); font-weight: 600; }
+.timeline .latest time { color: var(--green); }
+@media (max-width: 420px) {
+    .home nav > div { font-size: 12px; }
+    .home header { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
+    .home header div { display: contents; }
+    .home h1 { margin: 0; }
+    .home header p { grid-column: 1/-1; }
+    .timeline a { gap: 10px; }
+}
