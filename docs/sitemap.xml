@@ -2,25 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://taylorbrazelton.com</loc>
-        <lastmod>2026-09-04</lastmod>
+        <lastmod>2026-12-19</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://taylorbrazelton.com/about/</loc>
-        <lastmod>2026-09-04</lastmod>
+        <lastmod>2026-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://taylorbrazelton.com/creations/</loc>
-        <lastmod>2026-09-04</lastmod>
+        <lastmod>2026-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://taylorbrazelton.com/tools/</loc>
-        <lastmod>2026-09-04</lastmod>
+        <lastmod>2026-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -79,13 +79,13 @@
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://taylorbrazelton.com/2024/02/26/2024-03-05-error-msb8020-build-tools-for-visual-studio-2019-platform-toolset-v142-cannot-be-found/</loc>
+        <loc>https://taylorbrazelton.com/2024/02/26/2024-02-23-setting-up-snc-between-power-apps-automate-and-sap/</loc>
         <lastmod>2024-02-26</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://taylorbrazelton.com/2024/02/26/2024-02-23-setting-up-snc-between-power-apps-automate-and-sap/</loc>
+        <loc>https://taylorbrazelton.com/2024/02/26/2024-03-05-error-msb8020-build-tools-for-visual-studio-2019-platform-toolset-v142-cannot-be-found/</loc>
         <lastmod>2024-02-26</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
@@ -181,13 +181,13 @@
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://taylorbrazelton.com/2021/11/04/2021-11-4-clear-software-acquisition/</loc>
+        <loc>https://taylorbrazelton.com/2021/11/04/2021-12-06-paste-unformatted-text-into-teams/</loc>
         <lastmod>2021-11-04</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://taylorbrazelton.com/2021/11/04/2021-12-06-paste-unformatted-text-into-teams/</loc>
+        <loc>https://taylorbrazelton.com/2021/11/04/2021-11-4-clear-software-acquisition/</loc>
         <lastmod>2021-11-04</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>

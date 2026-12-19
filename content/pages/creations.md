@@ -8,27 +8,42 @@ Explore my collection of projects, showcasing ideas I've brought to life or am c
 
 ### Active:
 
+[AirFrame](https://airframe.exe.xyz/)
+
+ - A free airplane tracking tool.
+ - Shows Airports, planes, and FBOs.
+
+[Open WiFi](https://openwifi.exe.xyz/)
+
+ - Crowdsourced Wi-Fi from around the world.
+
+[Dodge War Game](https://dodgewar.exe.xyz/)
+ - Game with no ads because I was annoyed by the ads in a real mobile page.
+
 [Lazy Weather](/lazyweather/)
 
  - A free clone of a weather app that charges $40/year.
  - Built with free APIs and open source libraries.
  - Open source on [GitHub](https://github.com/ryanb58/lazyweather).
 
-[Stack Site](https://stacksite.io)
-
- - Originally created to help businesses schedule social media content in advance, Stack Site has evolved into an automated platform that supplements traditional social media agencies. 
- - It enables consistent posting at peak engagement times, recycles high-performing content to boost growth, and ensures reliable visibility to keep businesses top of mind with users in their target audience and service areas.
-
 [SAP Bit](https://sapbit.io)
 
  - A community built SAP documentation site. 
  - Originally built to separate all of the SAP notes I've collected over the last few years and aggregate them into once place.
+ - Looking for contributors!
+
+### Retired:
+
+[Stack Site](https://stacksite.io)
+
+ - Originally created to help businesses schedule social media content in advance, Stack Site has evolved into an automated platform that supplements traditional social media agencies. 
+ - It enables consistent posting at peak engagement times, recycles high-performing content to boost growth, and ensures reliable visibility to keep businesses top of mind with users in their target audience and service areas.
+ - Shutdown as we never made revenue, and it was costing me personally $$.
 
 [ERP Jobs](https://erpjobs.io)
 
  - A job board tailored for professionals specializing in ERP systems.
-
-### Retired:
+ - Shutdown as I wasn't maintaining it.
 
 [WorkSwarm](https://workswarm.io)
 
