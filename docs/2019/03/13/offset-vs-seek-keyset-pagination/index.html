@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+    <head>
+    <title>Offset vs Seek/Keyset Pagination</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Taylor Brazelton's personal blog - Software engineer sharing insights on Python, AWS, DevOps, and business." />
+    <meta name="author" content="Taylor Brazelton" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#27a822" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Offset vs Seek/Keyset Pagination" />
+    <meta property="og:description" content="Software engineer sharing insights on Python, AWS, DevOps, and business." />
+    <meta property="og:url" content="https://taylorbrazelton.com" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@Ryanb58" />
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Taylor Brazelton RSS Feed" href="/feed/rss.xml" />
+
+    <!-- Emoji Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👀</text></svg>">
+
+    <!-- Fonts (system-first fallback) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+
+    <!-- Apply dark class early to avoid FOUC. Must run before Tailwind so the darkMode:'class' config takes effect on first paint. -->
+    <script>
+        (function() {
+            const storedTheme = localStorage.getItem('theme');
+            const wantsDark = storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (wantsDark) document.documentElement.classList.add('dark');
+        })();
+    </script>
+
+    <!-- TailwindCSS (with typography plugin). The Play CDN replaces window.tailwind on load,
+         so config must be assigned AFTER the script tag, not pre-injected. -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
+                        serif: ["Source Serif 4", "Georgia", "ui-serif", "serif"],
+                        mono: ["Menlo", "ui-monospace", "SFMono-Regular", "monospace"],
+                    },
+                    colors: {
+                        brand: { DEFAULT: "#27a822", dark: "#1d7f1a" },
+                    },
+                    typography: ({ theme }) => ({
+                        DEFAULT: {
+                            css: {
+                                '--tw-prose-body': theme('colors.neutral.800'),
+                                '--tw-prose-headings': theme('colors.neutral.900'),
+                                '--tw-prose-links': theme('colors.brand.dark'),
+                                '--tw-prose-links-hover': theme('colors.brand.dark'),
+                                '--tw-prose-code': theme('colors.neutral.800'),
+                                '--tw-prose-quotes': theme('colors.neutral.800'),
+                                a: {
+                                    textDecoration: 'none',
+                                    fontWeight: '500',
+                                    '&:hover': { textDecoration: 'underline' }
+                                },
+                                code: {
+                                    backgroundColor: theme('colors.neutral.100'),
+                                    padding: '0.15rem 0.35rem',
+                                    borderRadius: '0.25rem',
+                                    fontWeight: '500'
+                                },
+                                'code::before': { content: '""' },
+                                'code::after': { content: '""' },
+                                pre: {
+                                    backgroundColor: theme('colors.neutral.900'),
+                                    color: theme('colors.neutral.50'),
+                                    padding: '1rem',
+                                    borderRadius: '0.5rem',
+                                    border: '1px solid ' + theme('colors.neutral.800')
+                                },
+                                blockquote: {
+                                    borderLeftColor: theme('colors.brand.DEFAULT'),
+                                    fontStyle: 'normal',
+                                    backgroundColor: theme('colors.neutral.50'),
+                                    padding: '0.75rem 1rem'
+                                },
+                                'h1, h2, h3': { fontWeight: '700' },
+                                hr: { borderColor: theme('colors.neutral.200') }
+                            }
+                        },
+                        invert: {
+                            css: {
+                                '--tw-prose-body': theme('colors.neutral.200'),
+                                '--tw-prose-headings': theme('colors.white'),
+                                '--tw-prose-links': theme('colors.brand.DEFAULT'),
+                                '--tw-prose-links-hover': theme('colors.brand.DEFAULT'),
+                                '--tw-prose-code': theme('colors.neutral.100'),
+                                code: { backgroundColor: theme('colors.neutral.800'), color: theme('colors.neutral.100') },
+                                blockquote: { backgroundColor: theme('colors.neutral.800') }
+                            }
+                        }
+                    })
+                }
+            }
+        };
+    </script>
+
+    <!-- Existing minimal custom styles (kept for legacy tweaks & border) -->
+    <link rel="stylesheet" href="/static/css/style.css" />
+
+    <!-- Syntax highlighting -->
+    <link rel="stylesheet" href="/static/3rdparty/highlight/styles/dark.min.css" />
+    <script src="/static/3rdparty/highlight/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <!-- Analytics -->
+    <script defer src="https://umami.taylorbrazelton.com/script.js" data-website-id="bae6a05d-d545-4d68-9810-f6e03a2965e0"></script>
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", "molkkkznzg");
+    </script>
+
+    <!-- Mermaid -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
+    </script>
+
+    <link rel="stylesheet" href="/static/css/timeline.css" />
+</head>
+
+    <body class="site antialiased">
+        <nav aria-label="Main" class="sticky top-0 z-40 border-b border-neutral-200/70 dark:border-neutral-800/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-neutral-950/60 bg-white/80 dark:bg-neutral-950/80">
+    <div class="max-w-3xl mx-auto flex items-center gap-4 px-4 py-3 text-sm font-medium">
+        <a href="/">Home</a>
+        
+        <a href="/about/">About</a>
+        
+        <a href="/projects/">Projects</a>
+        
+        <a href="/tools/">Tools</a>
+        
+        <a href="/feed/rss.xml" target="_blank" class="ml-auto text-neutral-500 dark:text-neutral-400 hover:text-brand-dark dark:hover:text-brand" title="RSS Feed">RSS</a>
+        <button id="themeToggle" aria-label="Toggle theme" class="rounded-md border border-neutral-300 dark:border-neutral-700 p-1.5 text-neutral-600 dark:text-neutral-300 hover:text-brand-dark dark:hover:text-brand hover:border-brand transition-colors">
+            <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 0 1 11.21 3 7 7 0 1 0 21 12.79z"/></svg>
+        </button>
+    </div>
+</nav>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('themeToggle');
+        const sun = document.getElementById('iconSun');
+        const moon = document.getElementById('iconMoon');
+        if (!btn) return;
+        function syncIcons() {
+            const dark = document.documentElement.classList.contains('dark');
+            if (dark) {
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                moon.classList.remove('hidden');
+                sun.classList.add('hidden');
+            }
+        }
+        syncIcons();
+        btn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            syncIcons();
+        });
+    });
+</script>
+
+        <main>
+            <header class="post-title">
+    <time datetime="2019-03-13">Mar 13, 2019</time>
+    <h1>Offset vs Seek/Keyset Pagination</h1>
+</header>
+<article class="post-body prose prose-neutral dark:prose-invert max-w-none">
+    <p><strong>Update (03/07/2023)</strong></p>
+<ul>
+<li>Fixed spelling and grammar mistakes.</li>
+</ul>
+<p><strong>Article</strong></p>
+<p>Today I was focused on defining the standards for pagination on a new product and decided to dialog with a coworker. Below is the idea I threw out:</p>
+<blockquote>
+<p>Any list of items I return from the API will be in this format:</p>
+</blockquote>
+<pre><code class="language-JavaScript">{
+  results: [],
+  next: null,
+}
+</code></pre>
+<blockquote>
+<p>The only thing that would identify the result as a part of pagination… would be the value of the “next” key. If it is <code>null</code> then there would be NO more items beyond the ones I have already returned. IFF there are more items… I would return something like… next: 2 Thus identifying that there is a page=2 of items more for the client. And depending on page=2's results… it’s next field would identify if there were a page=3 more of results… etc.</p>
+<p>What do you think? I feel like I am at a point that making these pagination standards will be critical for the future of other API endpoints.</p>
+</blockquote>
+<p>This sparked my coworker's response:</p>
+<blockquote>
+<p>I really like the standard of using <code>total</code>, <code>limit</code>, and <code>skip</code>.
+With only using <code>next</code> you don’t know how many items or pages there are.
+Using total, limit, and skip really lends itself to handling pagination on the client — where the user can pick how many results to display per page.</p>
+</blockquote>
+<p>Talk about good points. However, there exists similarities between our designs.
+If I was to go implement either of these, they would both end up being an implementation of the offset method. Whether the offsets were to be statically stored on the server or defined by the front end was the only difference.
+Therefore, both ideas are implementation preferences defining how the offsets should be handled and NOT differences in the underlying concept of how we would load the data.</p>
+<p>This flipped a switch in my brain that reminded me of an issue I faced at a previous job. One day we had customers start to call-in and complain about the time it took to load files(listings) beyond the 10th page. The offset method was used to display the metadata to the user, and this ended up being a side effect.</p>
+<p>Taking all this into account I thought there had to be a better way.</p>
+<h2>What is Offset Pagination?</h2>
+<p>Perhaps you have seen SQL Query like this before:</p>
+<pre><code class="language-SQL">SELECT id, firstname, lastname, created, updated
+FROM contacts
+ORDER BY id
+LIMIT 0, 10
+</code></pre>
+<p>The query above grabs the first ten records. Similarly, to get the ten records on page 4 we would execute the following:</p>
+<pre><code class="language-SQL">SELECT id, firstname, lastname, created, updated
+FROM contacts
+ORDER BY id
+LIMIT 30, 10
+</code></pre>
+<h2>Problems with Offset Pagination:</h2>
+<ul>
+<li>
+<p>The higher the offset the <a href="https://stackoverflow.com/a/4502426" target="_blank" rel="noopener noreferrer">slower the query</a>. <a href="https://explainextended.com/2009/10/23/mysql-order-by-limit-performance-late-row-lookups/" target="_blank" rel="noopener noreferrer">Source 2</a></p>
+</li>
+<li>
+<p>One must calculate the number of pages based off the total number of records.</p>
+</li>
+<li>
+<p>Must scan an index to count the number of rows.</p>
+</li>
+<li>
+<p><a href="http://www.4guysfromrolla.com/webtech/042606-1.shtml" target="_blank" rel="noopener noreferrer">Complicated solutions to speed up results on pages farther back.</a></p>
+</li>
+<li>
+<p>Even with an index, we scan the index, sort the data, then select the items we want to return. The first two steps are obviously a waste as we will be manipulating data that is not relevant to the results we want to return.</p>
+</li>
+</ul>
+<p>There MUST be a better way! And there is. Introducing seek pagination.</p>
+<h2>Seek/Keyset Pagination</h2>
+<p>The seek method is based on filtering out the data from the previous pages. We do this by having the client send the ID of the last record listed. We take that ID and place it in the WHERE clause providing us with only relevant data. Obviously, this implementation requires your data to be <a href="http://www.unicode.org/notes/tn9/tn9-1.html" target="_blank" rel="noopener noreferrer">deterministically sortable</a>.</p>
+<p>"Don't touch what you don't need" - <a href="https://youtu.be/GzMaN-IX7wQ?t=655" target="_blank" rel="noopener noreferrer">Youtube</a></p>
+<p>An example SQL statement follows:</p>
+<pre><code class="language-SQL">SELECT id, firstname, lastname
+FROM contacts
+WHERE id &lt; 10
+ORDER BY id DESC
+LIMIT 10;
+</code></pre>
+<p>Therefore, from a REST perspective the results would appear as so:</p>
+<pre><code class="language-Javascript">{
+  "results": [
+    {id: 1, ... },
+    {id: 2, ... }
+    {id: 3, ... }
+    ...
+    {id: 10, ... }
+  ]
+}
+</code></pre>
+<p>And when the user wanted to get the next page of items, they simply tack on the <code>last_id</code> from the previous pagination result.</p>
+<pre><code>GET /api/contacts?last_id=10
+</code></pre>
+<p>Resulting:</p>
+<pre><code class="language-Javascript">{
+  "results": [
+    {id: 11, ... },
+    {id: 12, ... }
+    {id: 13, ... }
+    ...
+    {id: 20, ... }
+  ]
+}
+</code></pre>
+<p>For more information about seek/keyset please visit the following sources.</p>
+<p>Sources:</p>
+<p>https://blog.jooq.org/2013/10/26/faster-sql-paging-with-jooq-using-the-seek-method/</p>
+<p>https://use-the-index-luke.com/sql/partial-results/fetch-next-page</p>
+<p>https://stackoverflow.com/a/3215973</p>
+<p>https://stackoverflow.com/a/4502426</p>
+<p>https://www.citusdata.com/blog/2016/03/30/five-ways-to-paginate/</p>
+<p>https://blog.jooq.org/2016/08/10/why-most-programmers-get-pagination-wrong/</p>
+<p>https://www.youtube.com/watch?v=GzMaN-IX7wQ</p>
+<p>http://www.unicode.org/notes/tn9/tn9-1.html</p>
+
+</article>
+<nav class="return" aria-label="Article navigation">
+    <a href="/2020/07/14/bad-multi-tenant-saas-pattern/"><span>Newer</span>The Bad Multi-Tenant SAAS Pattern</a>
+    <a href="/2019/02/25/alembic-load-config-from-env-vars/"><span>Older</span>Alembic Load Config From Env Vars</a>
+    <div><a href="/">← Home</a><a href="#">Top ↑</a></div>
+</nav>
+<!-- Floating Back to Top Button -->
+<button id="backToTop" class="hidden fixed bottom-6 right-6 h-12 w-12 rounded-full bg-brand shadow-lg shadow-brand/30 dark:shadow-brand/20 text-white text-xl font-semibold transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand/60 dark:focus:ring-offset-neutral-900" title="Back to top">↑</button>
+<script>
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTopButton.classList.remove('hidden');
+            backToTopButton.classList.add('opacity-100');
+        } else {
+            backToTopButton.classList.add('hidden');
+        }
+    });
+    backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+        </main>
+        <footer class="mt-24 border-t border-neutral-200 dark:border-neutral-800 py-10 text-center text-sm text-neutral-500 dark:text-neutral-400">
+    <p class="mb-2">© 2026 Taylor Brazelton</p>
+    <p class="space-x-4">
+        <a href="https://x.com/Ryanb58" target="_blank" class="hover:text-brand-dark dark:hover:text-brand">Twitter</a>
+        <a href="https://www.linkedin.com/in/taylorbrazelton/" target="_blank" class="hover:text-brand-dark dark:hover:text-brand">LinkedIn</a>
+        <a href="https://github.com/Ryanb58" target="_blank" class="hover:text-brand-dark dark:hover:text-brand">GitHub</a>
+    </p>
+</footer>
+
+    </body>
+</html>

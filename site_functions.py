@@ -163,10 +163,19 @@ def load_content_items(config, content_directory):
                     item["content"],
                 )
             item["slug"] = os.path.splitext(os.path.basename(file.name))[0]
+            item["aliases"] = set(item.get("url_history", []))
             if config[content_type]["dateInURL"]:
-                item["url"] = (
-                    f"/{item['date'].year}/{item['date'].month:0>2}/{item['date'].day:0>2}/{item['slug']}/"
-                )
+                directory = item["date"].strftime("/%Y/%m/%d/")
+                # Some filename dates are unpadded or differ from publication.
+                prefix = re.match(r"\d{4}-\d{1,2}-\d{1,2}-", item["slug"])
+                if prefix:
+                    item["slug"] = item["slug"][prefix.end():]
+                item["url"] = directory + item["slug"] + "/"
+                # Keep legacy links working even after later slug changes.
+                if prefix:
+                    for path in item["aliases"] | {item["url"]}:
+                        parent, slug = path.rstrip("/").rsplit("/", 1)
+                        item["aliases"].add(f"{parent}/{prefix.group()}{slug}/")
             else:
                 item["url"] = f"/{item['slug']}/"
 
@@ -305,6 +314,20 @@ def load_templates(template_directory):
 
 
 def render_site(config, content, environment, output_directory):
+    redirects = {}
+    occupied = {"/", "/feed/", "/static/"}
+    for kind in config["types"]:
+        for item in content[config[kind]["plural"]]:
+            target = item["url"]
+            for path in item["aliases"] | {target}:
+                if not re.fullmatch(r"/(?:\d{4}/\d{2}/\d{2}/)?[A-Za-z0-9][A-Za-z0-9._-]*/", path):
+                    raise ValueError(f"Invalid URL: {path}")
+                if path in occupied:
+                    raise ValueError(f"URL already in use: {path}")
+                occupied.add(path)
+                if path != target:
+                    redirects[path] = target
+
     # Rewrite the output directory to include the static prefix.
     def render_type(content_type):  # <-- new inner function
         # Post pages
@@ -321,6 +344,17 @@ def render_site(config, content, environment, output_directory):
 
     for content_type in config["types"]:  # <-- new for loop
         render_type(content_type)
+
+    for old, target in redirects.items():
+        directory = pathlib.Path(output_directory) / old.strip("/")
+        directory.mkdir(parents=True)
+        (directory / "index.html").write_text(f'''<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Page moved</title>
+<link rel="canonical" href="{target}">
+<script>location.replace("{target}" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0;url={target}">
+<a href="{target}">Continue to {target}</a></html>
+''')
 
     # CNAME Record:
     with open(f"{output_directory}/CNAME", "w") as file:

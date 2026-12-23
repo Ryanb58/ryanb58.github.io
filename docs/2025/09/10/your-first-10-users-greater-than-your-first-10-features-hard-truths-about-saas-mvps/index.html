@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+    <head>
+    <title>Your First 10 Users &gt; Your First 10 Features: Hard Truths About SaaS MVPs</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Taylor Brazelton's personal blog - Software engineer sharing insights on Python, AWS, DevOps, and business." />
+    <meta name="author" content="Taylor Brazelton" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#27a822" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Your First 10 Users &gt; Your First 10 Features: Hard Truths About SaaS MVPs" />
+    <meta property="og:description" content="Software engineer sharing insights on Python, AWS, DevOps, and business." />
+    <meta property="og:url" content="https://taylorbrazelton.com" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@Ryanb58" />
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Taylor Brazelton RSS Feed" href="/feed/rss.xml" />
+
+    <!-- Emoji Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👀</text></svg>">
+
+    <!-- Fonts (system-first fallback) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+
+    <!-- Apply dark class early to avoid FOUC. Must run before Tailwind so the darkMode:'class' config takes effect on first paint. -->
+    <script>
+        (function() {
+            const storedTheme = localStorage.getItem('theme');
+            const wantsDark = storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (wantsDark) document.documentElement.classList.add('dark');
+        })();
+    </script>
+
+    <!-- TailwindCSS (with typography plugin). The Play CDN replaces window.tailwind on load,
+         so config must be assigned AFTER the script tag, not pre-injected. -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
+                        serif: ["Source Serif 4", "Georgia", "ui-serif", "serif"],
+                        mono: ["Menlo", "ui-monospace", "SFMono-Regular", "monospace"],
+                    },
+                    colors: {
+                        brand: { DEFAULT: "#27a822", dark: "#1d7f1a" },
+                    },
+                    typography: ({ theme }) => ({
+                        DEFAULT: {
+                            css: {
+                                '--tw-prose-body': theme('colors.neutral.800'),
+                                '--tw-prose-headings': theme('colors.neutral.900'),
+                                '--tw-prose-links': theme('colors.brand.dark'),
+                                '--tw-prose-links-hover': theme('colors.brand.dark'),
+                                '--tw-prose-code': theme('colors.neutral.800'),
+                                '--tw-prose-quotes': theme('colors.neutral.800'),
+                                a: {
+                                    textDecoration: 'none',
+                                    fontWeight: '500',
+                                    '&:hover': { textDecoration: 'underline' }
+                                },
+                                code: {
+                                    backgroundColor: theme('colors.neutral.100'),
+                                    padding: '0.15rem 0.35rem',
+                                    borderRadius: '0.25rem',
+                                    fontWeight: '500'
+                                },
+                                'code::before': { content: '""' },
+                                'code::after': { content: '""' },
+                                pre: {
+                                    backgroundColor: theme('colors.neutral.900'),
+                                    color: theme('colors.neutral.50'),
+                                    padding: '1rem',
+                                    borderRadius: '0.5rem',
+                                    border: '1px solid ' + theme('colors.neutral.800')
+                                },
+                                blockquote: {
+                                    borderLeftColor: theme('colors.brand.DEFAULT'),
+                                    fontStyle: 'normal',
+                                    backgroundColor: theme('colors.neutral.50'),
+                                    padding: '0.75rem 1rem'
+                                },
+                                'h1, h2, h3': { fontWeight: '700' },
+                                hr: { borderColor: theme('colors.neutral.200') }
+                            }
+                        },
+                        invert: {
+                            css: {
+                                '--tw-prose-body': theme('colors.neutral.200'),
+                                '--tw-prose-headings': theme('colors.white'),
+                                '--tw-prose-links': theme('colors.brand.DEFAULT'),
+                                '--tw-prose-links-hover': theme('colors.brand.DEFAULT'),
+                                '--tw-prose-code': theme('colors.neutral.100'),
+                                code: { backgroundColor: theme('colors.neutral.800'), color: theme('colors.neutral.100') },
+                                blockquote: { backgroundColor: theme('colors.neutral.800') }
+                            }
+                        }
+                    })
+                }
+            }
+        };
+    </script>
+
+    <!-- Existing minimal custom styles (kept for legacy tweaks & border) -->
+    <link rel="stylesheet" href="/static/css/style.css" />
+
+    <!-- Syntax highlighting -->
+    <link rel="stylesheet" href="/static/3rdparty/highlight/styles/dark.min.css" />
+    <script src="/static/3rdparty/highlight/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <!-- Analytics -->
+    <script defer src="https://umami.taylorbrazelton.com/script.js" data-website-id="bae6a05d-d545-4d68-9810-f6e03a2965e0"></script>
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", "molkkkznzg");
+    </script>
+
+    <!-- Mermaid -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
+    </script>
+
+    <link rel="stylesheet" href="/static/css/timeline.css" />
+</head>
+
+    <body class="site antialiased">
+        <nav aria-label="Main" class="sticky top-0 z-40 border-b border-neutral-200/70 dark:border-neutral-800/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-neutral-950/60 bg-white/80 dark:bg-neutral-950/80">
+    <div class="max-w-3xl mx-auto flex items-center gap-4 px-4 py-3 text-sm font-medium">
+        <a href="/">Home</a>
+        
+        <a href="/about/">About</a>
+        
+        <a href="/projects/">Projects</a>
+        
+        <a href="/tools/">Tools</a>
+        
+        <a href="/feed/rss.xml" target="_blank" class="ml-auto text-neutral-500 dark:text-neutral-400 hover:text-brand-dark dark:hover:text-brand" title="RSS Feed">RSS</a>
+        <button id="themeToggle" aria-label="Toggle theme" class="rounded-md border border-neutral-300 dark:border-neutral-700 p-1.5 text-neutral-600 dark:text-neutral-300 hover:text-brand-dark dark:hover:text-brand hover:border-brand transition-colors">
+            <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 0 1 11.21 3 7 7 0 1 0 21 12.79z"/></svg>
+        </button>
+    </div>
+</nav>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('themeToggle');
+        const sun = document.getElementById('iconSun');
+        const moon = document.getElementById('iconMoon');
+        if (!btn) return;
+        function syncIcons() {
+            const dark = document.documentElement.classList.contains('dark');
+            if (dark) {
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                moon.classList.remove('hidden');
+                sun.classList.add('hidden');
+            }
+        }
+        syncIcons();
+        btn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            syncIcons();
+        });
+    });
+</script>
+
+        <main>
+            <header class="post-title">
+    <time datetime="2025-09-10">Sep 10, 2025</time>
+    <h1>Your First 10 Users &gt; Your First 10 Features: Hard Truths About SaaS MVPs</h1>
+</header>
+<article class="post-body prose prose-neutral dark:prose-invert max-w-none">
+    <p>Bootstrapping a SaaS MVP isn’t just a coding sprint—it’s a mental grind.</p>
+<p>As a Senior Software Engineer at Microsoft (after Clear Software’s acquisition) and through side projects like <strong>Spare Cloud</strong> and <strong>SitePixel</strong>, I’ve stumbled plenty. Each project left me with hard-learned lessons about what <em>not</em> to do.</p>
+<p>Here are six mental hurdles I hit—and how I overcame them.</p>
+<hr />
+<h2>1. Ship first. Polish later.</h2>
+<p>At Clear Software, I wasted days building AS400 integration… only for it to get scrapped when we doubled down on SAP customers. In my side projects, I burned hours polishing UIs for features that never shipped.</p>
+<p><strong>The problem:</strong> perfectionism kills progress.</p>
+<p><strong>The fix:</strong> I now use a <strong>Kanban board</strong> for side projects where I ruthlessly focus on the <em>smallest possible amount of functionality</em> needed to solve the problem. At Clear Software, we nailed one SAP integration first before expanding.</p>
+<hr />
+<h2>2. Chasing Non-Business Tasks</h2>
+<p>I once spent days hunting down and setting up analytics tools for a project with zero users because I wanted the best setup. At Clear Software, I tinkered with logging systems instead of helping my team better optimize our products and delivery for customers.</p>
+<p><strong>The problem:</strong> users don’t care about your tech stack or tools.</p>
+<p><strong>The fix:</strong> focus on tasks that directly provide value.</p>
+<ul>
+<li>Focus on adding a super simple logging mechanism, or use provided tools, like Cloudwatch in AWS.</li>
+<li>Run weekly 15-minute reviews: “Does this task help me provide users real value or move toward revenue?”</li>
+</ul>
+<p>If not, it goes in the “Later” pile.</p>
+<hr />
+<h2>3. Thinking a Product Is a Business</h2>
+<p>My Spare Cloud backup service had a slick UI and backend. I thought I was golden. But with no users and no revenue, it was just… code.</p>
+<p>Even at Microsoft, acquisitions like Clear Software only mattered because there was a business model attached.</p>
+<p><strong>The fix:</strong> plan business <em>with</em> product.</p>
+<ul>
+<li>Define your customer.</li>
+<li>Test pricing early.</li>
+<li>Put your product into the hands of users—even those outside your initial target audience.</li>
+</ul>
+<p>At Clear Software, we moved quickly to get our product in front of more people. That accelerated our learning and made our product more useful. Sometimes it was evolving how we used our own product, not just manipulating the codebase.</p>
+<hr />
+<h2>4. Validate or fail fast.</h2>
+<p>I used to keep ideas secret, worried about people stealing them. A few project's flopped because I never validated with real people.</p>
+<p><strong>The problem:</strong> ideas in your head don’t count.</p>
+<p><strong>The fix:</strong> share early, validate often.</p>
+<ul>
+<li>Sometimes I get feedback through social channels online—feedback saved me weeks of wasted coding.</li>
+<li>More often, I validated by asking my stakeholders directly.</li>
+<li>Shy? Start with a simple Google Form.</li>
+</ul>
+<hr />
+<h2>5. Your first 10 users matter more than your first 10 features.</h2>
+<p>I thought good products sold themselves. Wrong. Most of my side projects fizzled because I had no outreach or distribution plan. At Clear Software, sales and marketing turned our tech into an actual business.</p>
+<p><strong>The fix:</strong> treat distribution like coding.</p>
+<ul>
+<li>Schedule weekly progress check-ins with peers or mentors to hold yourself accountable.</li>
+<li>Send cold emails weekly.</li>
+<li>Spin up a simple landing page so people have somewhere to go.</li>
+</ul>
+<p>Your first 10 users matter more than your first 10 features.</p>
+<hr />
+<h2>6. Overvaluing My Engineering Effort.</h2>
+<p>SitePixel, my feedback widget, had two paying customers. Someone once offered me $5,000 to buy it. I refused, thinking the engineering effort I’d poured in made it worth more. I eventually lost both customers, shut it down, and pocketed less than $5k.</p>
+<p><strong>The problem:</strong> I confused my effort with actual value.</p>
+<p><strong>The fix:</strong></p>
+<ul>
+<li>Understand what value really means (to you <em>and</em> to others).</li>
+<li>Accept that value looks different depending on perspective—your hours coding don’t automatically translate to customer or market value.</li>
+<li>Negotiate with a clear head, not with your ego.</li>
+</ul>
+<hr />
+<h2>Keep Building</h2>
+<p>Bootstrapping is a head game. To survive it:</p>
+<ul>
+<li>Avoid perfectionism.</li>
+<li>Focus on real user value.</li>
+<li>Plan beyond just code.</li>
+<li>Validate ideas early.</li>
+<li>Prioritize distribution.</li>
+<li>Understand and negotiate value clearly.</li>
+</ul>
+<p>Between Clear Software, Microsoft, Spare Cloud, and SitePixel, I learned these lessons the hard way. You don’t have to.</p>
+<p>👉 What’s your biggest MVP hurdle? Drop a comment or ping me on <a href="https://x.com/Ryanb58" target="_blank" rel="noopener noreferrer">X</a>.</p>
+<hr />
+<h2>🚀 Join My Next Startup Launch</h2>
+<p>I’m currently building <strong><a href="https://stacksite.io" target="_blank" rel="noopener noreferrer">StackSite</a></strong> — a platform designed for businesses where social media isn’t the core product, but staying present online still matters.</p>
+<p>If that sounds like you, <a href="https://stacksite.io" target="_blank" rel="noopener noreferrer">join the launch list here</a> to get early access and behind-the-scenes updates.</p>
+
+</article>
+<nav class="return" aria-label="Article navigation">
+    <a href="/2026/09/04/small-prs/"><span>Newer</span>Small PRs Are a Human Constraint: How Agents Are Changing Code Review</a>
+    <a href="/2025/04/28/power-automate-flow-download-file-from-sap/"><span>Older</span>Power Automate Flow - Download File From SAP</a>
+    <div><a href="/">← Home</a><a href="#">Top ↑</a></div>
+</nav>
+<!-- Floating Back to Top Button -->
+<button id="backToTop" class="hidden fixed bottom-6 right-6 h-12 w-12 rounded-full bg-brand shadow-lg shadow-brand/30 dark:shadow-brand/20 text-white text-xl font-semibold transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand/60 dark:focus:ring-offset-neutral-900" title="Back to top">↑</button>
+<script>
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTopButton.classList.remove('hidden');
+            backToTopButton.classList.add('opacity-100');
+        } else {
+            backToTopButton.classList.add('hidden');
+        }
+    });
+    backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+        </main>
+        <footer class="mt-24 border-t border-neutral-200 dark:border-neutral-800 py-10 text-center text-sm text-neutral-500 dark:text-neutral-400">
+    <p class="mb-2">© 2026 Taylor Brazelton</p>
+    <p class="space-x-4">
+        <a href="https://x.com/Ryanb58" target="_blank" class="hover:text-brand-dark dark:hover:text-brand">Twitter</a>
+        <a href="https://www.linkedin.com/in/taylorbrazelton/" target="_blank" class="hover:text-brand-dark dark:hover:text-brand">LinkedIn</a>
+        <a href="https://github.com/Ryanb58" target="_blank" class="hover:text-brand-dark dark:hover:text-brand">GitHub</a>
+    </p>
+</footer>
+
+    </body>
+</html>
