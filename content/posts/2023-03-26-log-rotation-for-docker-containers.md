@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2023/03/26/2023-03-26-log-rotation-for-docker-containers/
 title: Log Rotation For Docker Containers
 date: 2023-03-26 06:47:00+02:00
 tags:

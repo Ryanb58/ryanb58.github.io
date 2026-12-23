@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2022/12/15/2022-12-15-comparing-files-on-windows-checksum/
 title: Comparing Files(Checksum) On Windows
 date: 2022-12-15 06:47:00+02:00
 tags:

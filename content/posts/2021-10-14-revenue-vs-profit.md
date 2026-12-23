@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/10/14/2021-10-14-revenue-vs-profit/
 title: Revenue vs Profit
 date: 2021-10-14 17:47:00+02:00
 tags:

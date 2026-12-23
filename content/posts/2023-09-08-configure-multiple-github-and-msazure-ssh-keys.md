@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2023/09/08/2023-09-08-configure-multiple-github-and-msazure-ssh-keys/
 title: How to Configure Multiple SSH Keys for GitHub and Azure DevOps Repos
 date: 2023-09-08 06:47:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2023/02/10/2023-02-10-copy-a-power-app-automate-flow/
 title: How To Copy a Power App/Automate Flow
 date: 2023-02-10 06:47:00+02:00
 tags:

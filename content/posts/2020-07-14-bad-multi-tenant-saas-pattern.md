@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2020/07/14/2020-07-14-bad-multi-tenant-saas-pattern/
 title: The Bad Multi-Tenant SAAS Pattern
 date: 2020-07-14 17:47:00+02:00
 tags:

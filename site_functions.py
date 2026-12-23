@@ -171,11 +171,7 @@ def load_content_items(config, content_directory):
                 if prefix:
                     item["slug"] = item["slug"][prefix.end():]
                 item["url"] = directory + item["slug"] + "/"
-                # Keep legacy links working even after later slug changes.
-                if prefix:
-                    for path in item["aliases"] | {item["url"]}:
-                        parent, slug = path.rstrip("/").rsplit("/", 1)
-                        item["aliases"].add(f"{parent}/{prefix.group()}{slug}/")
+
             else:
                 item["url"] = f"/{item['slug']}/"
 

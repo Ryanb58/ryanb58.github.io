@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2016/06/23/2016-06-23-github-blogging/
 title: Github Blogging
 date: 2016-06-23 17:47:00+02:00
 tags:

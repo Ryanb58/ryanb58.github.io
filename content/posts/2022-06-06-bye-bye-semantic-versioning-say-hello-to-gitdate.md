@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2022/06/06/2022-06-06-bye-bye-semantic-versioning-say-hello-to-gitdate/
 title: Bye Bye Semantic Versioning, Say Hello To GitDate
 date: 2022-06-06 17:47:00+02:00
 tags:

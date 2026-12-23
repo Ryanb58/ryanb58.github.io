@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/05/19/2021-05-19-site-pixel/
 title: Site Pixel
 date: 2021-05-19 17:47:00+02:00
 tags:

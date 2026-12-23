@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/09/21/2021-09-21-three-most-important-scp-commands/
 title: Most Important SCP Commands
 date: 2021-09-21 17:47:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2025/02/11/2025-02-11-llm-keywords-for-humans/
 title: LLM Keywords for Humans
 date: 2025-02-11 18:23:00+02:00
 tags:

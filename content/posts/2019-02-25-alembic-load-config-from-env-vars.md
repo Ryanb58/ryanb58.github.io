@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2019/02/25/2019-02-25-alembic-load-config-from-env-vars/
 title: Alembic Load Config From Env Vars
 date: 2019-02-25 17:47:00+02:00
 tags:

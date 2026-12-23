@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2019/01/28/2019-01-28-invalidate-aws-cloudfront-cache/
 title: Invalidate AWS CloudFront Cache
 date: 2019-01-28 17:47:00+02:00
 tags:

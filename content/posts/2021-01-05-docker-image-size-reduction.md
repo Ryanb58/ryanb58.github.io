@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/01/05/2021-01-05-docker-image-size-reduction/
 title: Docker Image Size Reduction
 date: 2021-01-05 17:47:00+02:00
 tags:

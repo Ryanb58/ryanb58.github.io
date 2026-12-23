@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2019/01/07/2019-01-07-replacing-a-table-with-a-view/
 title: Replace a Table With View
 date: 2019-01-07 17:47:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2018/03/02/2018-03-02-django-migrations-downgrade-in-docker-swarm/
 title: Django Migrations Downgrade in Docker Swarm
 date: 2018-03-02 17:47:00+02:00
 tags:

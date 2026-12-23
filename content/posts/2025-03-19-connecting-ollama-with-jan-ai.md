@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2025/03/19/2025-03-19-connecting-ollama-with-jan-ai/
 title: How to connect Jan.ai to Ollama(non-.cpp)
 date: 2025-03-19 18:23:00+02:00
 tags:

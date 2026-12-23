@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2025/04/28/2025-04-29-power-automate-flow-download-file-from-sap/
 title: Power Automate Flow - Download File From SAP
 date: 2025-04-28 18:23:00+02:00
 tags:

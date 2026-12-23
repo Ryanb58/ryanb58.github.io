@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2025/09/10/2025-09-10-your-first-10-users-greater-than-your-first-10-features-hard-truths-about-saas-mvps/
 title: 'Your First 10 Users > Your First 10 Features: Hard Truths About SaaS MVPs'
 date: 2025-09-10 19:23:00-07:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/11/04/2021-12-06-paste-unformatted-text-into-teams/
 title: How to Paste and Match Style Text Into Teams
 date: 2021-11-04 17:47:00+02:00
 tags:

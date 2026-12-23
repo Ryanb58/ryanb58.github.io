@@ -5,7 +5,18 @@ This is a website generator with support for pages, blog posts, and tag listings
 
 You write your content in markdown files and tag them with headers.
 
-Configuration options are located in the `config.yml` file.
+Configuration options are located in the `config.toml` file.
+
+Keep previous public paths in each Markdown file's YAML frontmatter, oldest
+first. When renaming a published post or page, append its previous path:
+
+```yaml
+url_history:
+  - /2026/12/23/2026-12-23-business-strategy-for-dummies/
+```
+
+The build redirects each path directly to the current URL and omits redirects
+from the sitemap. Keep this list with the Markdown when moving the site.
 
 
 #### Requirements:

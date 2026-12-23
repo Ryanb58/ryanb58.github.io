@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/09/01/2021-09-01-disk-cleanup-linux/
 title: Disk Space Clean Up on Linux
 date: 2021-09-01 17:47:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2022/04/15/2022-04-15-how-to-prevent-mac-from-auto-switching-desktops/
 title: How To Prevent Mac From Auto Switching Desktops
 date: 2022-04-15 17:47:00+02:00
 tags:

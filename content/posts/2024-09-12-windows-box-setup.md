@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2024/09/12/2024-09-12-windows-box-setup/
 title: 'Ultimate Guide: How to Set Up a Windows PC from Scratch in 2024 (Step-by-Step)'
 date: 2024-09-12 18:13:00+02:00
 tags:

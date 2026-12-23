@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2016/03/09/2016-03-09-how-to-return-an-evaluated-instance-of-a-queryset-after-you-called-delete/
 title: How To Return An Evaluated Instance Of A QuerySet After You Called Delete
 date: 2016-03-09 17:47:00+02:00
 tags:

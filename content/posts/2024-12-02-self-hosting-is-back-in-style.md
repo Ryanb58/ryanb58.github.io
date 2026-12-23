@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2024/12/02/2024-12-02-self-hosting-is-back-in-style/
 title: Self Hosting Is Back In Style
 date: 2024-12-02 22:13:00+02:00
 tags:

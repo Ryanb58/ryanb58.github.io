@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/09/29/2021-09-15-aws-client-vpn-endpoint-mass-disconnect/
 title: AWS Client VPN Endpoint Mass Disconnect
 date: 2021-09-29 17:47:00+02:00
 tags:

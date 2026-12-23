@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2024/02/26/2024-02-23-setting-up-snc-between-power-apps-automate-and-sap/
 title: Setting Up SNC between Power Apps/Automate and SAP
 date: 2024-02-26 18:13:00+02:00
 tags:

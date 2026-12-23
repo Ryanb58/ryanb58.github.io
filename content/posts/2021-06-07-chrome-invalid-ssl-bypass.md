@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/06/07/2021-06-07-chrome-invalid-ssl-bypass/
 title: How to bypass an Invalid Cert in Chrome - Your connection is not private
 date: 2021-06-07 00:00:00+02:00
 tags:

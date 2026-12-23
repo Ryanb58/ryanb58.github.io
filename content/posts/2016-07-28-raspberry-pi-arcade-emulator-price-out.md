@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2016/07/28/2016-07-28-raspberry-pi-arcade-emulator-price-out/
 title: Raspberry Pi Arcade Emulator Price Out
 date: 2016-07-28 17:47:00+02:00
 tags:

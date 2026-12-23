@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/08/28/2021-08-29-restrict-alb-to-tls-1.2/
 title: How to Restrict an AWS Application Load Balancer to TLS 1.2
 date: 2021-08-28 17:47:00+02:00
 tags:

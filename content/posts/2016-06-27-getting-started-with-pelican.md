@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2016/06/27/2016-06-27-getting-started-with-pelican/
 title: Getting Started with Pelican
 date: 2016-06-27 17:47:00+02:00
 tags:

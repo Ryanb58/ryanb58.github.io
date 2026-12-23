@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2026/12/23/2026-12-23-business-strategy-for-dummies/
 date: 2026-12-23 08:28:00-08:00
 title: Business Strategy For Dummies
 published: true

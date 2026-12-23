@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2022/03/09/2022-03-09-postgres-database-clone/
 title: Quick Postgres Database Backup
 date: 2022-03-09 17:47:00+02:00
 tags:

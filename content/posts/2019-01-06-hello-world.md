@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2019/01/06/2019-01-06-hello-world/
 title: Hello World
 date: 2019-01-06 17:47:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2020/07/21/2020-07-21-saas-platform-minimum-requirements/
 title: Minimum Requirements for a SAAS Platform
 date: 2020-07-21 17:47:00+02:00
 tags:

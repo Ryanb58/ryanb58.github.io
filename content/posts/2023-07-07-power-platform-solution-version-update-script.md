@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2023/07/07/2023-07-07-power-platform-solution-version-update-script/
 title: Github Action To Auto Increment a Power Platform Solution's Version
 date: 2023-07-07 06:47:00+02:00
 tags:

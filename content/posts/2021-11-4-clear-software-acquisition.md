@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/11/04/2021-11-4-clear-software-acquisition/
 title: Clear Software Acquisition
 date: 2021-11-04 17:47:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2024/01/07/2024-01-07-from-theory-to-practice-unlocking-the-secrets-of-secure-communication-with-certificates-and-keys/
 title: 'From Theory to Practice: Unlocking the Secrets of Secure Communication with
   Certificates and Keys'
 date: 2024-01-07 11:10:00+02:00

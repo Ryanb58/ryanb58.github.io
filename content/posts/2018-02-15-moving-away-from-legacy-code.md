@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2018/02/15/2018-02-15-moving-away-from-legacy-code/
 title: Moving Away From Legacy Code
 date: 2018-02-15 17:47:00+02:00
 tags:

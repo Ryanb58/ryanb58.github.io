@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/07/28/2021-07-28-the-mystery-of-the-broken-docker-compose-terminal/
 title: The Mystery Of The Broken Docker Compose Terminal
 date: 2021-07-28 17:47:00+02:00
 tags:

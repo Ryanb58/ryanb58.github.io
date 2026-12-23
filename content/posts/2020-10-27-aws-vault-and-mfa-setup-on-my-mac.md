@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2020/07/21/2020-10-27-aws-vault-and-mfa-setup-on-my-mac/
 title: AWS Vault and MFA Setup on my Mac
 date: 2020-07-21 17:47:00+02:00
 tags:

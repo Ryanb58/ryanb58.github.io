@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2022/10/31/2022-10-31-death-to-the-sent-a-gif-link-in-microsoft-teams/
 title: Death To The `Sent a GIF` Link In Microsoft Teams
 date: 2022-10-31 06:47:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2016/04/18/2016-04-18-getting-selenium-to-wait-for-ajax/
 title: Getting Selenium To Wait For Ajax
 date: 2016-04-18 17:47:00+02:00
 tags:

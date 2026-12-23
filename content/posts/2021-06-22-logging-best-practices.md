@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/06/22/2021-06-22-logging-best-practices/
 title: Logging Best Practices
 date: 2021-06-22 00:00:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2023/05/12/2023-05-12-mac-m1-with-thinkpad-dock/
 title: M1 MacBook Pro Thinkpad Dock Fix
 date: 2023-05-12 06:47:00+02:00
 tags:

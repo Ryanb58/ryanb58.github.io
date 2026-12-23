@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2022/09/25/2022-09-25-power-platform-sap-connector-enhancements/
 title: Power Platforms SAP Connector Enhancements
 date: 2022-09-25 17:47:00+02:00
 tags:

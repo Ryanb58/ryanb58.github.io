@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2022/07/25/2022-07-25-prevent-endpoint-vpn-from-autostarting/
 title: Autostart Dark Pattern - Endpoint Security VPN for Mac
 date: 2022-07-25 17:47:00+02:00
 updated: 2022-09-28 17:47:00+02:00

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2024/08/22/2024-08-22-reflections-from-20-to-30-lessons-from-a-decade-of-growth/
 title: 'Reflections from 20 to 30: Lessons from a Decade of Growth'
 date: 2024-08-22 18:13:00+02:00
 tags:

@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2024/02/26/2024-03-05-error-msb8020-build-tools-for-visual-studio-2019-platform-toolset-v142-cannot-be-found/
 title: 'Fixing ''error MSB8020: The build tools for Visual Studio 2019 (Platform Toolset
   = ''v142'') cannot be found. '''
 date: 2024-02-26 18:13:00+02:00

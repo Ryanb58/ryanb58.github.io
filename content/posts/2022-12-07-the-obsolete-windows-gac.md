@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2022/12/07/2022-12-07-the-obsolete-windows-gac/
 title: The Obsolete Windows GAC
 date: 2022-12-07 06:47:00+02:00
 tags:

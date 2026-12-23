@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2024/09/25/2024-09-25-the-case-for-ambient-voice/
 title: The Case for Ambient Voice
 date: 2024-09-25 18:13:00+02:00
 tags:

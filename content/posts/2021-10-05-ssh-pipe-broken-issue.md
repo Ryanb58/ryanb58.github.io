@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/10/05/2021-10-05-ssh-pipe-broken-issue/
 title: SSH Broken Pipe Issue
 date: 2021-10-05 17:47:00+02:00
 tags:

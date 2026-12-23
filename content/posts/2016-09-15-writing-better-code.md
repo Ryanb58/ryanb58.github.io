@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2016/09/15/2016-09-15-writing-better-code/
 title: Writing Better Code
 date: 2016-09-15 17:47:00+02:00
 tags:

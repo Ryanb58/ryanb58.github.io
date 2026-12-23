@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2016/12/09/2016-12-09-top-python-tools-and-packages/
 title: Top 2016 Python Tools And Packages
 date: 2016-12-09 17:47:00+02:00
 tags:

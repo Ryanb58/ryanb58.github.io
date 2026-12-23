@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2023/04/04/2023-04-06-power-automate-array-slicing/
 title: Power Automate Array Slicing
 date: 2023-04-04 06:47:00+02:00
 tags:

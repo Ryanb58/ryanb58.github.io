@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2026/12/22/2026-12-22-you-don-t-know-until-it-s-used/
 date: 2026-12-22 08:27:00-08:00
 title: You Don't Know Until It's Used
 published: true

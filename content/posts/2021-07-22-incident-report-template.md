@@ -1,4 +1,6 @@
 ---
+url_history:
+  - /2021/07/22/2021-07-22-incident-report-template/
 title: A Simple Incident Report Template For Startups
 date: 2021-07-22 17:47:00+02:00
 tags:
